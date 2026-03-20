@@ -1,0 +1,30 @@
+services:
+  kicad:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: local/kicad:stable
+    container_name: kicad
+    environment:
+      DISPLAY: host.docker.internal:0.0
+      GDK_BACKEND: x11
+      QT_X11_NO_MITSHM: "1"
+      XDG_RUNTIME_DIR: /tmp/runtime-root
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    volumes:
+      - type: bind
+        source: C:/workspace/Projects
+        target: /projects
+      - type: volume
+        source: kicad_config
+        target: /root/.config
+      - type: volume
+        source: kicad_cache
+        target: /root/.cache
+    working_dir: /projects
+    stdin_open: true
+    tty: true
+
+volumes:
+  kicad_config:
+  kicad_cache:
